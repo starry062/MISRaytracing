@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "dgSpecHash": "EEz/Fmn9P1s=",
+  "success": true,
+  "projectFilePath": "G:\\C#练习\\光线追踪\\光线追踪.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\starry\\.nuget\\packages\\microsoft.dotnet.ilcompiler\\9.0.10\\microsoft.dotnet.ilcompiler.9.0.10.nupkg.sha512",
+    "C:\\Users\\starry\\.nuget\\packages\\microsoft.net.illink.tasks\\9.0.10\\microsoft.net.illink.tasks.9.0.10.nupkg.sha512",
+    "C:\\Users\\starry\\.nuget\\packages\\raylib-cs\\7.0.2\\raylib-cs.7.0.2.nupkg.sha512",
+    "C:\\Users\\starry\\.nuget\\packages\\runtime.win-x64.microsoft.dotnet.ilcompiler\\9.0.10\\runtime.win-x64.microsoft.dotnet.ilcompiler.9.0.10.nupkg.sha512"
+  ],
+  "logs": []
+}
