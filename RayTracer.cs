@@ -1,4 +1,5 @@
 namespace 光线追踪;
+
 using static Raylib_cs.Raymath;
 using Raylib_cs;
 using static Raylib_cs.Raylib;
@@ -6,81 +7,93 @@ using Point3 = Vec3;
 using Color = Vec3;
 using System.Diagnostics;
 using System.Runtime.ExceptionServices;
+using System.Globalization;
 
 public class RayTracer
 {
-
+    //DrawImage的锁对象
+    private readonly object imageLock = new object();
     private HittableList world;
     private Camera camera;
     private Image img;
-    private const int imgWidth = 600;
+    private Texture2D texture;
+    private const int imgWidth = 1280;
     private const double aspectRatio = 16.0 / 9.0;
     private const int imgHeight = (int)(imgWidth / aspectRatio);
-    private const int samplesPerPixel = 25;
-    private bool isRendered;
-    private long renderTime = 0;
+    private const int samplesPerPixel = 1000;
+
+    private bool isDirty = true;
     //颜色缓冲区
     private Color[] pixelColor = new Color[imgWidth * imgHeight];
     //累积缓冲区
     private Vec3[] accumulateColor = new Vec3[imgWidth * imgHeight];
 
+    public RayTracer()
+    {
+        Array.Fill<Vec3>(accumulateColor, new Vec3(0, 0, 0));
+        Array.Fill(pixelColor, new Point3(0, 0, 0));
+    }
+
     private Color RayColor(Ray r, Hittable world, int depth)
     {
-        if (depth <= 0)
+        Ray current_ray = r;
+        Color attenuation = new Color(1.0, 1.0, 1.0);
+        Color final_result = new Color(0.0, 0.0, 0.0);
+        for (int i = 1; i < depth; i++)
         {
-            return new Color(0, 0, 0);
-        }
-
-        var rec = world.Hit(r, new Interval(0.001, double.PositiveInfinity));
-        if (rec != null)
-        {
-            var scatterResult = rec.material.Scatter(r, rec);
-            if (scatterResult.HasValue)
+            var rec = world.Hit(current_ray, new Interval(0.001, double.PositiveInfinity));
+            if (rec != null)
             {
-                var result = scatterResult.Value;
-                return result.Attenuation * RayColor(result.Scattered, world, depth - 1);
-            }
-
-            return new Color(0, 0, 0);
-        }
-
-        var unitDirection = Vec3.UnitVector(r.dir);
-        var t = 0.5 * (unitDirection.y + 1.0);
-        return new Color(1.0, 1.0, 1.0) * (1.0 - t) + new Color(0.5, 0.7, 1.0) * t;
-    }
-
-    private async Task<int> DrawPictureAsync()
-    {
-        if (isRendered == false)
-        {
-
-            await Task.Run(() =>
-            {
-                Random random = new Random();
-                Parallel.For(0, imgHeight, (j) =>
+                var scatterResult = rec.material.Scatter(current_ray, rec);
+                if (scatterResult.HasValue)
                 {
-                    for (int i = 0; i < imgWidth; i++)
-                    {
-                        Color color1 = new Color(0, 0, 0);
-                        for (int k = 0; k <= samplesPerPixel; k++)
-                        {
-                            var u = (i + random.NextDouble()) / (imgWidth - 1);
-                            var v = -((j + random.NextDouble()) / (imgHeight - 1)) + 1;
-                            Ray r = camera.GetRay(u, v);
-                            color1 = RayColor(r, world, 8) + color1;
-                            DrawPicture(ref img, i, j, color1, samplesPerPixel);
-                        }
-                    }
-                });
-            });
+                    var result = scatterResult.Value;
+                    current_ray = result.Scattered;
+                    attenuation = attenuation * result.Attenuation;
+                }
+                else
+                {
+                    var unitDirection = Vec3.UnitVector(r.dir);
+                    var t = 0.5 * (unitDirection.y + 1.0);
+                    var background = (1.0 - t) * new Color(1.0, 1.0, 1.0) + t * new Color(0.5, 0.7, 1.0);
+                    final_result = final_result + attenuation * background;
+                }
+            }
         }
-        return 0;
-
+        return final_result;
     }
-    public void Run()
+
+    private void DrawPicture(int currentSample)
     {
 
-        isRendered = false;//判断是否渲染完成
+        Random random = new Random();
+        Parallel.For(0, imgHeight, j =>
+        {
+            for (int i = 0; i < imgWidth; i++)
+            {
+                int index = j * imgWidth + i;
+                Color color = new Color(0, 0, 0);
+                var u = (i + random.NextDouble()) / (imgWidth - 1);
+                var v = -((j + random.NextDouble()) / (imgHeight - 1)) + 1;
+                Ray ray = camera.GetRay(u, v);
+                color = RayColor(ray, world, 8);
+                accumulateColor[index] = accumulateColor[index] + color; // Explicitly use '+' operator
+                Vec3 avg = accumulateColor[index] / currentSample;
+                float r = (float)Math.Clamp(avg.x, 0.0, 0.999);
+                float g = (float)Math.Clamp(avg.y, 0.0, 0.999);
+                float b = (float)Math.Clamp(avg.z, 0.0, 0.999);
+                //给ImageDrawPixel加锁
+                lock (imageLock)
+                {
+                    Raylib.ImageDrawPixel(ref img, i, j,
+                    new Raylib_cs.Color((int)(r * 255), (int)(g * 255), (int)(b * 255), 255));
+                }
+            }
+        });
+
+    }
+    public unsafe void Run()
+    {
 
         camera = new Camera(new Point3(0, 1, -4), new Point3(0, 0, 0), new Vec3(0, 1, 0), 45, aspectRatio);
 
@@ -94,30 +107,31 @@ public class RayTracer
         world.add(new Sphere(new Point3(0.0, 0.0, -1.0), 0.5, materialCenter));
         world.add(new Sphere(new Point3(-1.0, 0.0, -2.0), 0.5, materialLeft));
         world.add(new Sphere(new Point3(1.0, 0.0, -1.0), 0.5, materialRight));
-        world.add(new Sphere(new Point3(2.0,0.0,-1.0),0.5,materialLeft));
+        world.add(new Sphere(new Point3(2.0, 0.0, -1.0), 0.5, materialLeft));
 
         InitWindow(imgWidth, imgHeight, $"RayTrace in a weekend");
 
         SetTraceLogLevel(Raylib_cs.TraceLogLevel.Warning);
         SetTargetFPS(60);
         img = GenImageColor(imgWidth, imgHeight, Raylib_cs.Color.Blank);
+        texture = LoadTextureFromImage(img);
+        int sample = 0;
         //Drawing in CPU
         while (!WindowShouldClose())
         {
-            /*if (isRendered == false)
-                ImageClearBackground(ref img, Raylib_cs.Color.Blank);*/
-            Task<int> tInt = DrawPictureAsync();
-            isRendered = true;
-
-
+            if (sample <= samplesPerPixel)
+            {
+                sample++;
+                DrawPicture(sample);
+                Raylib.UpdateTexture(texture, img.Data);
+            }
             //Drawing in GPU
-            Texture2D texture2D = LoadTextureFromImage(img);
             BeginDrawing();
             ClearBackground(Raylib_cs.Color.RayWhite);
-            DrawTexture(texture2D, 0, 0, Raylib_cs.Color.White);
+            DrawTexture(texture, 0, 0, Raylib_cs.Color.White);
             EndDrawing();
-            UnloadTexture(texture2D);
         }
+        UnloadTexture(texture);
         UnloadImage(img);
         CloseWindow();
     }
