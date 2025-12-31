@@ -38,6 +38,24 @@ public class HittableList : Hittable
     }
 
     /// <summary>
+    /// 计算包含所有物体的包围盒
+    /// </summary>
+    public override AABB BoundingBox()
+    {
+        if (Objects.Count == 0)
+            return new AABB();
+
+        AABB outputBox = Objects[0].BoundingBox();
+        
+        for (int i = 1; i < Objects.Count; i++)
+        {
+            outputBox = new AABB(outputBox, Objects[i].BoundingBox());
+        }
+
+        return outputBox;
+    }
+
+    /// <summary>
     /// 遍历列表，寻找距离射线原点最近的有效交点（在给定的时间区间 ray_t 内）。
     /// 如果找到任何命中，返回 true 并将 rec 设置为最近的命中记录。
     /// </summary>

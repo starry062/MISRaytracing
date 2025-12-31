@@ -11,6 +11,7 @@
   <ItemGroup>
   </ItemGroup>
   <ItemGroup>
+    <PackageReference Include="AssimpNet" Version="5.0.0-beta1" />
     <PackageReference Include="Raylib-cs" Version="7.0.2" />
   </ItemGroup>
 

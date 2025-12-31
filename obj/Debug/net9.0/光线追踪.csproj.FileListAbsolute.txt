@@ -20,3 +20,8 @@ G:\C#练习\光线追踪\obj\Debug\net9.0\refint\光线追踪.dll
 G:\C#练习\光线追踪\obj\Debug\net9.0\光线追踪.pdb
 G:\C#练习\光线追踪\obj\Debug\net9.0\光线追踪.genruntimeconfig.cache
 G:\C#练习\光线追踪\obj\Debug\net9.0\ref\光线追踪.dll
+G:\C#练习\光线追踪\bin\Debug\net9.0\AssimpNet.dll
+G:\C#练习\光线追踪\bin\Debug\net9.0\runtimes\linux-x64\native\libassimp.so
+G:\C#练习\光线追踪\bin\Debug\net9.0\runtimes\osx-x64\native\libassimp.dylib
+G:\C#练习\光线追踪\bin\Debug\net9.0\runtimes\win-x64\native\assimp.dll
+G:\C#练习\光线追踪\bin\Debug\net9.0\runtimes\win-x86\native\assimp.dll

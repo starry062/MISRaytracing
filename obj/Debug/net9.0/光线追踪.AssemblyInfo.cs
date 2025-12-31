@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("光线追踪")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+69e14c56f403bc0f48c0ccc025c2b0530aa6a585")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5017a1b12966318d00847879f83752fb4e0f1add")]
 [assembly: System.Reflection.AssemblyProductAttribute("光线追踪")]
 [assembly: System.Reflection.AssemblyTitleAttribute("光线追踪")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -10,12 +10,27 @@ public class Sphere : Hittable
     public double Radius { get; set; } = 0.0;
     public Material? Mat { get; set; }
 
+    private AABB? bbox;
+
     public Sphere() { }
     public Sphere(Point3 Center, double Radius, Material Mat)
     {
         this.Center = Center;
         this.Radius = Radius;
         this.Mat = Mat;
+        
+        var rvec = new Vec3(Radius, Radius, Radius);
+        bbox = new AABB(Center - rvec, Center + rvec);
+    }
+
+    public override AABB BoundingBox()
+    {
+        if (bbox == null)
+        {
+            var rvec = new Vec3(Radius, Radius, Radius);
+            bbox = new AABB(Center - rvec, Center + rvec);
+        }
+        return bbox;
     }
 
     public override HitRecord? Hit(Ray r, Interval ray_t)

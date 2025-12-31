@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "G:\\C#练习\\光线追踪\\光线追踪.csproj": {}
+    "g:\\C#练习\\光线追踪\\光线追踪.csproj": {}
   },
   "projects": {
-    "G:\\C#练习\\光线追踪\\光线追踪.csproj": {
+    "g:\\C#练习\\光线追踪\\光线追踪.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "G:\\C#练习\\光线追踪\\光线追踪.csproj",
+        "projectUniqueName": "g:\\C#练习\\光线追踪\\光线追踪.csproj",
         "projectName": "光线追踪",
-        "projectPath": "G:\\C#练习\\光线追踪\\光线追踪.csproj",
+        "projectPath": "g:\\C#练习\\光线追踪\\光线追踪.csproj",
         "packagesPath": "C:\\Users\\starry\\.nuget\\packages\\",
-        "outputPath": "G:\\C#练习\\光线追踪\\obj\\",
+        "outputPath": "g:\\C#练习\\光线追踪\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\starry\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -44,6 +44,10 @@
         "net9.0": {
           "targetAlias": "net9.0",
           "dependencies": {
+            "AssimpNet": {
+              "target": "Package",
+              "version": "[5.0.0-beta1, )"
+            },
             "Microsoft.DotNet.ILCompiler": {
               "suppressParent": "All",
               "target": "Package",

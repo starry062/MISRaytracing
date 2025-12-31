@@ -21,4 +21,5 @@ public class HitRecord
 public abstract class Hittable
 {
     public abstract HitRecord? Hit(Ray r, Interval ray_t);
+    public abstract AABB BoundingBox();
 }
