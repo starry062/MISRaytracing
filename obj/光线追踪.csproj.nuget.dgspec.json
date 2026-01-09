@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "g:\\C#练习\\光线追踪\\光线追踪.csproj": {}
+    "G:\\C#练习\\光线追踪\\光线追踪.csproj": {}
   },
   "projects": {
-    "g:\\C#练习\\光线追踪\\光线追踪.csproj": {
+    "G:\\C#练习\\光线追踪\\光线追踪.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "g:\\C#练习\\光线追踪\\光线追踪.csproj",
+        "projectUniqueName": "G:\\C#练习\\光线追踪\\光线追踪.csproj",
         "projectName": "光线追踪",
-        "projectPath": "g:\\C#练习\\光线追踪\\光线追踪.csproj",
+        "projectPath": "G:\\C#练习\\光线追踪\\光线追踪.csproj",
         "packagesPath": "C:\\Users\\starry\\.nuget\\packages\\",
-        "outputPath": "g:\\C#练习\\光线追踪\\obj\\",
+        "outputPath": "G:\\C#练习\\光线追踪\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\starry\\AppData\\Roaming\\NuGet\\NuGet.Config"

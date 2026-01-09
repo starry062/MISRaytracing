@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "1J1IJOrX0lE=",
+  "dgSpecHash": "tFezK5pr4j4=",
   "success": true,
-  "projectFilePath": "g:\\C#练习\\光线追踪\\光线追踪.csproj",
+  "projectFilePath": "G:\\C#练习\\光线追踪\\光线追踪.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\starry\\.nuget\\packages\\assimpnet\\5.0.0-beta1\\assimpnet.5.0.0-beta1.nupkg.sha512",
     "C:\\Users\\starry\\.nuget\\packages\\microsoft.dotnet.ilcompiler\\9.0.10\\microsoft.dotnet.ilcompiler.9.0.10.nupkg.sha512",
